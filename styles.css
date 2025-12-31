@@ -1,0 +1,69 @@
+.pricing-card {
+    width: 300px;
+    margin: auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ccc;
+    padding: 10px;
+    text-align: left;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    background-color: #f9f9f9;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.pricing-card:hover .title {
+    color: #0066cc;
+}
+
+.price {
+    font-size: 18px;
+    color: green;
+    transition: transform 0.3s ease;
+}
+
+.pricing-card:hover .price {
+    transform: scale(1.1);
+}
+
+.features {
+    list-style: none;
+    padding-left: 0;
+}
+
+.features li {
+    padding: 4px;
+    border-bottom: 1px solid #eee;
+    transition: padding-left 0.3s ease;
+}
+
+.pricing-card:hover .features li {
+    padding-left: 5px;
+}
+
+.btn {
+    background: blue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.btn:hover {
+    background: darkblue;
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 100, 0.3);
+}
+

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Card Component</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5e5 0%, #fff0f5 50%, #ffe5e5 100%);
+            padding: 60px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pricing {
+            width: 380px;
+            margin: auto;
+            background: linear-gradient(135deg, #ffffff 0%, #fff8f8 100%);
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+            padding: 35px;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 20px;
+            border: 2px solid #ffe5e5;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ffb6c1, #ffc0cb, #ffb6c1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .pricing:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pricing:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.5);
+            background: linear-gradient(135deg, #ffffff 0%, #ffe5e5 100%);
+            border-color: #ffb6c1;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            color: #d81b60;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .pricing:hover .title {
+            color: #c2185b;
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 28px;
+            color: #ff69b4;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .pricing:hover .price {
+            transform: scale(1.15);
+            color: #ff1493;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin: 25px 0;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #ffe5e5;
+            transition: all 0.3s ease;
+            color: #666;
+            font-size: 16px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ffb6c1;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .pricing:hover .features li {
+            padding-left: 35px;
+            color: #d81b60;
+            transform: translateX(5px);
+        }
+        
+        .pricing:hover .features li::before {
+            color: #ff1493;
+            transform: scale(1.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 100%);
+            color: #fff;
+            padding: 16px 30px;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 12px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ff91a4 0%, #ffb6c1 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.6);
+            color: #ffffff;
+        }
+        
+        .btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pricing">
+        <h2 class="title">Basic Plan</h2>
+        <p class="price">$9.99 /month</p>
+
+        <ul class="features">
+            <li>1 GB Storage</li>
+            <li>Basic Support</li>
+            <li>All Core Features</li>
+        </ul>
+
+        <button class="btn">Start Trial</button>
+    </div>
+
+</body>
+</html>
+

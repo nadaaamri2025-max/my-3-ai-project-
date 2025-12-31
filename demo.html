@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Card Component Demo</title>
+    <link rel="stylesheet" href="pricing-card.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5e5 0%, #fff0f5 50%, #ffe5e5 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+        
+        .container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #d81b60;
+            margin-bottom: 50px;
+            font-size: 48px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.3);
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
+        }
+        
+        h1::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ffb6c1, transparent);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pricing Plans - Reusable Component Demo</h1>
+    
+    <div class="container" id="pricing-container">
+        <!-- Cards will be rendered here by JavaScript -->
+    </div>
+
+    <script src="PricingCard.js"></script>
+    <script>
+        // Create Basic Plan
+        const basicCard = new PricingCard({
+            title: 'Basic Plan',
+            price: '$9.99 /month',
+            features: [
+                '1 GB Storage',
+                'Basic Support',
+                'All Core Features'
+            ],
+            buttonText: 'Start Trial'
+        });
+        
+        basicCard.onButtonClick(() => {
+            alert('Basic Plan trial started!');
+        });
+        
+        basicCard.render(document.getElementById('pricing-container'));
+
+        // Create Pro Plan
+        const proCard = new PricingCard({
+            title: 'Pro Plan',
+            price: '$19.99 /month',
+            features: [
+                '10 GB Storage',
+                'Priority Support',
+                'All Core Features',
+                'Advanced Analytics'
+            ],
+            buttonText: 'Get Started'
+        });
+        
+        proCard.onButtonClick(() => {
+            alert('Pro Plan selected!');
+        });
+        
+        proCard.render(document.getElementById('pricing-container'));
+
+        // Create Enterprise Plan
+        const enterpriseCard = new PricingCard({
+            title: 'Enterprise Plan',
+            price: '$49.99 /month',
+            features: [
+                'Unlimited Storage',
+                '24/7 Support',
+                'All Core Features',
+                'Advanced Analytics',
+                'Custom Integrations'
+            ],
+            buttonText: 'Contact Sales'
+        });
+        
+        enterpriseCard.onButtonClick(() => {
+            alert('Enterprise Plan - Contacting sales team!');
+        });
+        
+        enterpriseCard.render(document.getElementById('pricing-container'));
+    </script>
+</body>
+</html>
+

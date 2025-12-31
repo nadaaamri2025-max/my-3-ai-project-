@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Card Component Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1 style="text-align: center; margin: 20px;">Pricing Plans</h1>
+    
+    <div id="pricing-container" style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; padding: 20px;">
+        <!-- Cards will be inserted here by JavaScript -->
+    </div>
+
+    <script src="pricing-card-component.js"></script>
+    <script>
+        // Example: Create multiple pricing cards
+        const container = document.getElementById('pricing-container');
+
+        // Basic Plan
+        const basicCard = createPricingCard({
+            title: 'Basic Plan',
+            price: '$9.99 /month',
+            features: [
+                '1 GB Storage',
+                'Basic Support',
+                'All Core Features'
+            ],
+            buttonText: 'Start Trial',
+            onButtonClick: () => alert('Basic Plan trial started!')
+        });
+        container.appendChild(basicCard);
+
+        // Pro Plan
+        const proCard = createPricingCard({
+            title: 'Pro Plan',
+            price: '$19.99 /month',
+            features: [
+                '10 GB Storage',
+                'Priority Support',
+                'All Core Features',
+                'Advanced Analytics'
+            ],
+            buttonText: 'Get Started',
+            onButtonClick: () => alert('Pro Plan selected!')
+        });
+        container.appendChild(proCard);
+
+        // Enterprise Plan
+        const enterpriseCard = createPricingCard({
+            title: 'Enterprise Plan',
+            price: '$49.99 /month',
+            features: [
+                'Unlimited Storage',
+                '24/7 Support',
+                'All Core Features',
+                'Advanced Analytics',
+                'Custom Integrations'
+            ],
+            buttonText: 'Contact Sales',
+            onButtonClick: () => alert('Enterprise Plan - Contacting sales team!')
+        });
+        container.appendChild(enterpriseCard);
+    </script>
+</body>
+</html>
+
